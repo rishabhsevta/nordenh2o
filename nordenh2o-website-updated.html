@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071f43">
+  <meta name="description" content="NordenH2O packaged drinking water — pure, refreshing hydration for everyday life.">
+  <title>NordenH2O | Pure Water. Better Life.</title>
+  <style>
+    :root {
+      --navy:#071f43; --blue:#087bd5; --sky:#55c5f4; --ice:#eaf7ff;
+      --ink:#102b50; --muted:#58708d; --white:#fff; --green:#36a96b;
+      --radius:24px; --shadow:0 18px 50px rgba(6,43,86,.12);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f7fbff;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .container{width:min(1160px,calc(100% - 40px));margin:auto}
+    .site-header{position:absolute;z-index:20;top:18px;left:0;width:100%}
+    .nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px 18px;background:rgba(255,255,255,.84);border:1px solid rgba(255,255,255,.7);border-radius:18px;backdrop-filter:blur(16px);box-shadow:0 8px 30px rgba(0,45,95,.08)}
+    .brand{display:flex;align-items:center;gap:10px;min-width:205px}
+    .brand-mark{width:48px;height:42px;flex:none}
+    .brand-name{font-size:1.55rem;font-weight:850;letter-spacing:-1.3px;color:var(--navy);line-height:1}
+    .brand-name span{color:var(--blue)}
+    .brand-tag{font-size:.57rem;letter-spacing:3px;font-weight:800;color:#42607f;margin-top:5px}
+    .site-header .brand{flex-shrink:0}
+    .site-header .brand > span{display:flex;flex-direction:column;align-items:flex-start;gap:5px;white-space:nowrap}
+    .site-header .brand-name{display:block;line-height:1.1}
+    .site-header .brand-tag{display:block;line-height:1.2;margin-top:0}
+    .nav-links{display:flex;align-items:center;gap:30px;font-size:.92rem;font-weight:650}
+    .nav-links a{transition:color .2s}
+    .nav-links a:hover{color:var(--blue)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:12px 22px;font-weight:750;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+    .nav-cta,.btn-primary{background:var(--navy);color:white;box-shadow:0 8px 20px rgba(7,31,67,.18)}
+    .nav-cta:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 12px 25px rgba(7,70,130,.2)}
+    .menu-toggle{display:none;background:none;border:0;color:var(--navy);font-size:1.7rem;cursor:pointer}
+    .hero{min-height:650px;position:relative;overflow:hidden;display:flex;align-items:center;padding:145px 0 95px;background:linear-gradient(105deg,#eaf7ff 0%,#c6e9ff 48%,#6dbce9 100%)}
+    .hero:before{content:"";position:absolute;inset:0;background:
+      radial-gradient(ellipse at 78% 28%,rgba(255,255,255,.75),transparent 28%),
+      linear-gradient(180deg,transparent 67%,rgba(4,79,137,.22) 100%)}
+    .mountains{position:absolute;right:-2%;bottom:60px;width:65%;height:380px;opacity:.9}
+    .hero-content{position:relative;z-index:2;max-width:590px}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:#075da8;font-size:.78rem;font-weight:850;letter-spacing:2.5px;text-transform:uppercase}
+    .eyebrow:before{content:"";width:30px;height:2px;background:var(--sky)}
+    h1{font-size:clamp(3.4rem,7vw,6.2rem);line-height:.98;letter-spacing:-5px;color:var(--navy);margin:20px 0 12px;font-weight:900}
+    h1 span{color:var(--blue)}
+    .hero-subtitle{font-size:clamp(1.35rem,2.7vw,2rem);font-weight:750;color:#12365e;letter-spacing:-.7px}
+    .hero-copy{max-width:480px;color:#294c70;font-size:1.04rem;margin:15px 0 28px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn-outline{background:rgba(255,255,255,.5);color:var(--navy);border:1px solid rgba(7,55,100,.3)}
+    .bottle-scene{position:absolute;z-index:1;right:7%;bottom:65px;width:min(350px,32vw);height:430px;display:flex;align-items:end;justify-content:center}
+    .bottle{width:160px;height:365px;position:relative;border-radius:48px 48px 25px 25px / 34px 34px 20px 20px;background:linear-gradient(90deg,rgba(255,255,255,.65),rgba(255,255,255,.2) 28%,rgba(255,255,255,.8) 54%,rgba(53,166,229,.28));border:2px solid rgba(255,255,255,.85);box-shadow:inset -12px 0 22px rgba(0,91,170,.12),0 24px 45px rgba(0,50,100,.22);transform:rotate(2deg)}
+    .bottle:before{content:"";position:absolute;width:66px;height:48px;top:-43px;left:45px;background:repeating-linear-gradient(90deg,#0757a0 0 4px,#167bc6 4px 7px);border-radius:12px 12px 5px 5px;border:2px solid #d6f2ff}
+    .bottle:after{content:"";position:absolute;top:-4px;left:31px;width:96px;height:22px;background:rgba(255,255,255,.45);border-radius:50%}
+    .bottle-label{position:absolute;top:115px;left:-2px;right:-2px;height:130px;background:linear-gradient(160deg,#fff,#eaf8ff 65%,#b6e8ff);border-block:1px solid #b9e7ff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--navy)}
+    .bottle-label svg{width:54px;height:35px}
+    .bottle-label strong{font-size:1.05rem;letter-spacing:-.7px}
+    .bottle-label strong span{color:var(--blue)}
+    .bottle-label small{font-size:.48rem;letter-spacing:2px;font-weight:800}
+    .bottle-wave{position:absolute;bottom:0;left:0;width:100%;height:24px;background:linear-gradient(90deg,#0b74c8,#64d2f4,#0874c6);opacity:.85}
+    .water-splash{position:absolute;bottom:48px;right:0;width:420px;height:90px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.9),rgba(57,180,235,.42) 48%,transparent 70%);filter:blur(4px)}
+    .trust-strip{position:relative;z-index:5;margin-top:-42px}
+    .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.94);border:1px solid #e1f1fc;border-radius:22px;box-shadow:var(--shadow);padding:22px 12px}
+    .trust-item{display:flex;align-items:center;justify-content:center;gap:13px;padding:4px 14px;border-right:1px solid #cfe5f6}
+    .trust-item:last-child{border:0}
+    .trust-icon{width:42px;height:42px;color:var(--blue);flex:none}
+    .trust-item strong{display:block;color:var(--navy);font-size:.96rem}
+    .trust-item small{display:block;color:var(--muted);font-size:.77rem}
+    section{padding:95px 0}
+    .section-kicker{color:var(--blue);font-size:.75rem;font-weight:850;letter-spacing:2.8px;text-transform:uppercase}
+    .section-title{font-size:clamp(2rem,4vw,3.15rem);letter-spacing:-1.8px;line-height:1.1;color:var(--navy);margin:10px 0 18px}
+    .section-title span{color:var(--blue)}
+    .about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:70px;align-items:center}
+    .about-visual{min-height:350px;position:relative;display:grid;place-items:center;border-radius:32px;background:linear-gradient(145deg,#c8efff,#eaf8ff 55%,#a8ddf8);overflow:hidden}
+    .about-visual:before,.about-visual:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.8);border-radius:50%;width:330px;height:330px}
+    .about-visual:after{width:430px;height:430px}
+    .water-drop{position:relative;z-index:1;width:190px;height:245px;background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(57,174,232,.38));clip-path:path("M 95 0 C 70 48 5 112 5 165 C 5 220 45 245 95 245 C 145 245 185 220 185 165 C 185 112 120 48 95 0 Z");display:grid;place-items:center;filter:drop-shadow(0 15px 15px rgba(0,90,160,.2))}
+    .water-drop svg{width:110px;height:90px}
+    .about-copy p{color:var(--muted);margin-bottom:22px;max-width:590px}
+    .mini-points{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:28px 0}
+    .mini-point{display:flex;gap:10px;align-items:center;font-weight:700;color:#1a426b;font-size:.9rem}
+    .check{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#dcf5e9;color:#16804a;font-size:.8rem}
+    .products{background:linear-gradient(180deg,#f0f9ff,#e5f4ff)}
+    .section-heading{text-align:center;max-width:680px;margin:0 auto 42px}
+    .section-heading p{color:var(--muted)}
+    .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .product-card{background:rgba(255,255,255,.85);border:1px solid #d8edfb;border-radius:22px;padding:25px 18px 22px;text-align:center;transition:transform .25s,box-shadow .25s}
+    .product-card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+    .product-bottle{height:175px;display:flex;align-items:end;justify-content:center;margin-bottom:16px}
+    .mini-bottle{position:relative;width:60px;height:135px;border:2px solid #b7e7fb;border-radius:16px 16px 10px 10px;background:linear-gradient(90deg,#c9efff,#fff 45%,#9edcf8);box-shadow:inset -7px 0 10px rgba(0,99,170,.1)}
+    .mini-bottle:before{content:"";position:absolute;width:25px;height:22px;left:15px;top:-20px;background:#0874bf;border-radius:5px 5px 2px 2px}
+    .mini-bottle:after{content:"Norden";position:absolute;top:49px;left:0;width:100%;padding:8px 0;background:#fff;color:#075a9d;font-size:.55rem;font-weight:900;border-block:1px solid #b9e6fb}
+    .mini-bottle.large{height:160px;width:72px}
+    .mini-bottle.family{height:170px;width:92px;border-radius:20px 20px 12px 12px}
+    .product-card h3{font-size:1.1rem;color:var(--navy)}
+    .product-card p{font-size:.82rem;color:var(--muted)}
+    .product-note{margin-top:25px;text-align:center;color:#6a8199;font-size:.78rem}
+    .benefits-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:38px}
+    .benefit{padding:25px 20px;border-radius:20px;background:#fff;border:1px solid #e0eff9}
+    .benefit-icon{width:48px;height:48px;border-radius:15px;background:#e5f5ff;display:grid;place-items:center;color:var(--blue);font-size:1.45rem;margin-bottom:15px}
+    .benefit h3{font-size:1rem;margin-bottom:6px;color:var(--navy)}
+    .benefit p{font-size:.84rem;color:var(--muted)}
+    .cta-band{padding:0 0 90px}
+    .cta-inner{position:relative;overflow:hidden;border-radius:26px;padding:38px 46px;background:linear-gradient(110deg,#063b75,#087dca 65%,#35b7e7);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .cta-inner:after{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(255,255,255,.18);border-radius:50%;right:15%;top:-220px;box-shadow:0 0 0 35px rgba(255,255,255,.04),0 0 0 70px rgba(255,255,255,.03)}
+    .cta-inner h2{font-size:clamp(1.5rem,3vw,2.35rem);letter-spacing:-1px;line-height:1.15;position:relative;z-index:1}
+    .cta-inner p{color:#d6efff;margin-top:8px;position:relative;z-index:1}
+    .cta-inner .btn{background:#fff;color:var(--navy);position:relative;z-index:1;white-space:nowrap}
+    .contact{background:#f0f8fe}
+    .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:55px;align-items:start}
+    .contact-details p{color:var(--muted);margin-bottom:22px}
+    .contact-detail{display:flex;gap:13px;align-items:center;margin:17px 0;color:#21486e;font-weight:650}
+    .contact-detail b{width:38px;height:38px;border-radius:12px;background:#dff2ff;display:grid;place-items:center;color:var(--blue)}
+    .contact-form{padding:30px;background:white;border:1px solid #deeffa;border-radius:24px;box-shadow:var(--shadow)}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .field{margin-bottom:15px}
+    .field label{display:block;font-size:.8rem;font-weight:750;color:#28496a;margin-bottom:6px}
+    .field input,.field textarea,.field select{width:100%;border:1px solid #d7e7f2;border-radius:12px;padding:13px 14px;background:#fbfdff;color:var(--ink);font:inherit;outline:none}
+    .field input:focus,.field textarea:focus,.field select:focus{border-color:#51aee8;box-shadow:0 0 0 3px rgba(8,123,213,.1)}
+    .field textarea{min-height:110px;resize:vertical}
+    .form-status{font-size:.83rem;color:#16804a;margin-top:12px;min-height:20px}
+    footer{background:#061a36;color:#dcecff;padding:45px 0 20px}
+    .footer-main{display:flex;align-items:center;justify-content:space-between;gap:30px;padding-bottom:30px}
+    footer .brand-name{color:#fff}footer .brand-tag{color:#a9c7e3}
+    .footer-links{display:flex;gap:23px;flex-wrap:wrap;font-size:.85rem;color:#c0d5e9}
+    .footer-links a:hover{color:#fff}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.15);padding-top:18px;display:flex;justify-content:space-between;gap:20px;color:#91aecb;font-size:.76rem}
+    @media(max-width:900px){
+      .nav-links{gap:17px}.brand{min-width:unset}.bottle-scene{right:2%;opacity:.85}
+      .about-grid{gap:35px}.product-grid,.benefits-grid{grid-template-columns:repeat(2,1fr)}
+      .trust-item{padding:4px 8px}.trust-item strong{font-size:.85rem}
+    }
+    @media(max-width:860px){
+      .nav-wrap{position:relative;gap:12px}
+      .menu-toggle{display:block}.nav-cta{display:none}
+      .nav-links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border-radius:16px;padding:18px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:0}
+      .nav-links.open{display:flex}.nav-links a{padding:11px 8px;border-bottom:1px solid #edf4f9}
+    }
+    @media(max-width:680px){
+      .container{width:min(100% - 30px,520px)}.site-header{top:10px}
+      .nav-wrap{padding:10px 13px}.brand-mark{width:40px;height:36px}.brand-name{font-size:1.28rem}
+      .hero{min-height:760px;align-items:flex-start;padding:135px 0 330px}
+      h1{font-size:clamp(3.25rem,16vw,5rem);letter-spacing:-3.5px}
+      .hero-content{max-width:100%}.hero-copy{max-width:390px}
+      .mountains{width:120%;height:280px;right:-25%;bottom:45px}
+      .bottle-scene{width:210px;height:270px;right:9%;bottom:50px}
+      .bottle{transform:scale(.68);transform-origin:bottom center}
+      .water-splash{width:280px;right:-25px;bottom:35px}
+      .trust-strip{margin-top:-24px}.trust-grid{grid-template-columns:repeat(2,1fr);gap:14px;padding:17px 10px}
+      .trust-item{justify-content:flex-start;border-right:0;padding:5px 8px}.trust-item:nth-child(odd){border-right:1px solid #d7e9f6}
+      .trust-icon{width:34px;height:34px}.trust-item small{font-size:.68rem}
+      section{padding:70px 0}.about-grid,.contact-grid{grid-template-columns:1fr;gap:30px}
+      .about-visual{min-height:260px}.water-drop{transform:scale(.8)}
+      .product-grid{gap:12px}.product-card{padding:20px 10px}.product-bottle{height:145px}.mini-bottle{transform:scale(.85);transform-origin:bottom}
+      .benefits-grid{gap:12px}.benefit{padding:19px 15px}
+      .cta-band{padding-bottom:70px}.cta-inner{padding:30px 24px;align-items:flex-start;flex-direction:column}
+      .form-row{grid-template-columns:1fr;gap:0}.contact-form{padding:22px}
+      .footer-main,.footer-bottom{align-items:flex-start;flex-direction:column}.footer-links{gap:15px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="NordenH2O home">
+        <svg class="brand-mark" viewBox="0 0 100 78" fill="none" aria-hidden="true">
+          <path d="M5 55 34 25 48 39 67 8 96 55" stroke="#082e5b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="m29 55 19-19 13 12 6-8 18 15" stroke="#1597df" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M67 28c-7 10-10 14-10 19a10 10 0 0 0 20 0c0-5-3-9-10-19Z" fill="#1597df"/>
+        </svg>
+        <span><span class="brand-name">Norden<span>H2O</span></span><span class="brand-tag">PURE BY NATURE</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#products">Our Water</a><a href="#benefits">Benefits</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Get in Touch <span>↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <svg class="mountains" viewBox="0 0 900 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs><linearGradient id="mountainFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".38" stop-color="#79bfe7"/><stop offset="1" stop-color="#17699e"/></linearGradient></defs>
+        <path d="M0 330 130 205 210 260 365 55 475 210 570 130 710 270 810 170 900 255V430H0Z" fill="url(#mountainFill)" opacity=".78"/>
+        <path d="m290 155 75-100 65 93-45-25-20 25-24-21-25 28Z" fill="#fff" opacity=".9"/>
+        <path d="M0 335q160-35 300 5t300 0 300 0v90H0Z" fill="#1685bb" opacity=".35"/>
+        <path d="M0 370q170-22 330 0t300 0 270 0" stroke="#fff" stroke-width="5" opacity=".5" fill="none"/>
+      </svg>
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Pure · Safe · Refreshing</div>
+          <h1>Norden<span>H2O</span></h1>
+          <div class="hero-subtitle">Pure Water. Better Life.</div>
+          <p class="hero-copy">Refresh your everyday with NordenH2O — packaged drinking water made for moments that matter.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#products">Explore Our Water <span>→</span></a>
+            <a class="btn btn-outline" href="#about">Discover NordenH2O</a>
+          </div>
+        </div>
+      </div>
+      <div class="bottle-scene" aria-label="Illustration of a NordenH2O water bottle">
+        <div class="bottle"><div class="bottle-label">
+          <svg viewBox="0 0 100 55" fill="none"><path d="m4 47 26-27 12 13L61 5l35 42" stroke="#087bd5" stroke-width="5" stroke-linejoin="round"/><path d="m42 47 19-20 17 20" stroke="#0d4d87" stroke-width="4"/></svg>
+          <strong>Norden<span>H2O</span></strong><small>PURE BY NATURE</small><div class="bottle-wave"></div>
+        </div></div>
+      </div>
+      <div class="water-splash"></div>
+    </section>
+
+    <div class="container trust-strip">
+      <div class="trust-grid">
+        <div class="trust-item"><svg class="trust-icon" viewBox="0 0 48 48" fill="none"><path d="M24 4C18 14 9 23 9 31a15 15 0 0 0 30 0C39 23 30 14 24 4Z" stroke="currentColor" stroke-width="2.8"/><path d="M17 31c0 5 3 8 7 9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><div><strong>Quality Focused</strong><small>Care at every step</small></div></div>
+        <div class="trust-item"><svg class="trust-icon" viewBox="0 0 48 48" fill="none"><path d="m24 4 17 7v12c0 11-7 17-17 21C14 40 7 34 7 23V11l17-7Z" stroke="currentColor" stroke-width="2.8"/><path d="m16 24 6 6 11-13" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Safety First</strong><small>Responsible handling</small></div></div>
+        <div class="trust-item"><svg class="trust-icon" viewBox="0 0 48 48" fill="none"><path d="M5 36 20 18l8 9L39 10l5 26H5Z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="m20 36 8-9 8 9" stroke="currentColor" stroke-width="2.8"/></svg><div><strong>Fresh Feel</strong><small>Everyday refreshment</small></div></div>
+        <div class="trust-item"><svg class="trust-icon" viewBox="0 0 48 48" fill="none"><path d="M39 7C20 7 9 16 9 31c0 6 4 10 10 10C34 41 41 25 39 7Z" stroke="currentColor" stroke-width="2.8"/><path d="M7 43 30 17" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><div><strong>Mindful Choices</strong><small>Think greener</small></div></div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <div class="water-drop"><svg viewBox="0 0 120 100" fill="none"><path d="m5 76 32-40 17 19L75 15l40 61" stroke="#087bd5" stroke-width="7" stroke-linejoin="round"/><path d="m39 76 18-22 18 22" stroke="#0b4e86" stroke-width="5"/></svg></div>
+        </div>
+        <div class="about-copy">
+          <div class="section-kicker">About NordenH2O</div>
+          <h2 class="section-title">A refreshing choice for <span>everyday life.</span></h2>
+          <p>NordenH2O is a packaged drinking water brand built around a simple idea: make dependable hydration part of every day. From daily routines to celebrations and business events, we aim to bring you water you can feel good about choosing.</p>
+          <p>We believe trust is earned through care, consistency and transparent quality practices. Our team is committed to delivering a refreshing experience in every bottle.</p>
+          <div class="mini-points"><div class="mini-point"><span class="check">✓</span> Quality-led approach</div><div class="mini-point"><span class="check">✓</span> Convenient bottle options</div><div class="mini-point"><span class="check">✓</span> For home and workplace</div><div class="mini-point"><span class="check">✓</span> Customer-first service</div></div>
+          <a class="btn btn-primary" href="#contact">Talk to Our Team <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="products" id="products">
+      <div class="container">
+        <div class="section-heading"><div class="section-kicker">Our Water Range</div><h2 class="section-title">The right size for <span>your day.</span></h2><p>Choose a convenient format for your everyday hydration, travel, gatherings or workplace.</p></div>
+        <div class="product-grid">
+          <article class="product-card"><div class="product-bottle"><div class="mini-bottle"></div></div><h3>250 ml</h3><p>Compact refreshment</p></article>
+          <article class="product-card"><div class="product-bottle"><div class="mini-bottle"></div></div><h3>500 ml</h3><p>Everyday hydration</p></article>
+          <article class="product-card"><div class="product-bottle"><div class="mini-bottle large"></div></div><h3>1 Litre</h3><p>For longer days</p></article>
+          <article class="product-card"><div class="product-bottle"><div class="mini-bottle family"></div></div><h3>2 Litre</h3><p>Share and refresh</p></article>
+        </div>
+        <p class="product-note">Bottle sizes shown are illustrative. Please contact us to confirm currently available pack sizes and supply options.</p>
+      </div>
+    </section>
+
+    <section id="benefits">
+      <div class="container">
+        <div class="section-heading"><div class="section-kicker">Why NordenH2O</div><h2 class="section-title">Hydration with <span>care.</span></h2><p>A brand experience shaped around quality, convenience and customer confidence.</p></div>
+        <div class="benefits-grid">
+          <article class="benefit"><div class="benefit-icon">✧</div><h3>Quality Mindset</h3><p>We put quality practices and careful handling at the heart of our work.</p></article>
+          <article class="benefit"><div class="benefit-icon">◉</div><h3>Everyday Refreshment</h3><p>A convenient hydration choice for your home, workday and get-togethers.</p></article>
+          <article class="benefit"><div class="benefit-icon">✓</div><h3>Customer Focus</h3><p>We value dependable service and building lasting relationships with customers.</p></article>
+          <article class="benefit"><div class="benefit-icon">♧</div><h3>Responsible Future</h3><p>We encourage thoughtful use and responsible disposal of packaging.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <div class="container cta-band">
+      <div class="cta-inner"><div><h2>Make every moment<br> a little more refreshing.</h2><p>Choose NordenH2O for your next event, workplace or daily routine.</p></div><a class="btn" href="#contact">Enquire Now <span>→</span></a></div>
+    </div>
+
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-details"><div class="section-kicker">Get in Touch</div><h2 class="section-title">Let's talk <span>water.</span></h2><p>Interested in ordering, retail partnerships, bulk supply or event requirements? Send us a message and our team can get back to you.</p>
+          <div class="contact-detail"><b>✉</b><span>Update with your business email</span></div>
+          <div class="contact-detail"><b>☎</b><span>Update with your business phone</span></div>
+          <div class="contact-detail"><b>⌖</b><span>Update with your business address</span></div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-row"><div class="field"><label for="name">Your name</label><input id="name" name="name" placeholder="Enter your name" required></div><div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" placeholder="Enter phone number" required></div></div>
+          <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com"></div>
+          <div class="field"><label for="interest">I'm interested in</label><select id="interest" name="interest"><option>Retail / regular orders</option><option>Bulk or wholesale supply</option><option>Events and functions</option><option>Distribution partnership</option><option>Other enquiry</option></select></div>
+          <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="Tell us what you need..."></textarea></div>
+          <button class="btn btn-primary" type="submit">Prepare Enquiry <span>→</span></button>
+          <p class="form-status" id="formStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-main">
+        <a class="brand" href="#home"><svg class="brand-mark" viewBox="0 0 100 78" fill="none"><path d="M5 55 34 25 48 39 67 8 96 55" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="m29 55 19-19 13 12 6-8 18 15" stroke="#42baf0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="brand-name">Norden<span>H2O</span></span><span class="brand-tag">PURE BY NATURE</span></span></a>
+        <div class="footer-links"><a href="#home">Home</a><a href="#about">About</a><a href="#products">Our Water</a><a href="#benefits">Why Us</a><a href="#contact">Contact</a></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> NordenH2O. All rights reserved.</span><span>Pure Water. Better Life.</span></div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+        menuToggle.textContent = '☰';
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('contactForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const data = new FormData(form);
+      const subject = encodeURIComponent('NordenH2O website enquiry');
+      const body = encodeURIComponent(
+        `Name: ${data.get('name')}\\nPhone: ${data.get('phone')}\\nEmail: ${data.get('email')}\\nInterested in: ${data.get('interest')}\\nMessage: ${data.get('message')}`
+      );
+      // Replace the address below with the business's real email before publishing.
+      const businessEmail = 'YOUR_EMAIL@example.com';
+      if (businessEmail === 'YOUR_EMAIL@example.com') {
+        document.getElementById('formStatus').textContent = 'Form is ready. Add your business email in the HTML before publishing to receive enquiries.';
+        return;
+      }
+      window.location.href = `mailto:${businessEmail}?subject=${subject}&body=${body}`;
+      document.getElementById('formStatus').textContent = 'Your email app should open with the enquiry details.';
+    });
+  </script>
+</body>
+</html>
